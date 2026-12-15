@@ -1,13 +1,3 @@
-//! FM radio example with hard-coded params that outputs raw audio
-//! data to stdout just like the original rtl_fm.
-//!
-//! Can also read raw data from a file instead of a real rtl-sdr device by
-//! setting READ_FROM_FILE to true, which can be a good way to verify that
-//! audio output is working.
-//!
-//! Example command to run the program and output audio with `play` (must be installed):
-//! cargo run --example simple_fm | play -r 32k -t raw -e s -b 16 -c 1 -V1 -
-
 use core::alloc::Layout;
 use ctrlc;
 use log::info;
@@ -451,7 +441,6 @@ fn buf_to_complex(buf: Vec<i16>) -> Vec<Complex<i32>> {
 /// Allocate a buffer on the heap
 fn alloc_buf<T>() -> Box<T> {
     let layout: Layout = Layout::new::<T>();
-    // TODO move to using safe code once we can allocate an array directly on the heap.
     unsafe {
         let ptr = alloc_zeroed(layout) as *mut T;
         Box::from_raw(ptr)
